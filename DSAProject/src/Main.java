@@ -6,6 +6,7 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("Hello World this is a test");
         System.out.println("Im going to use this as a test to see fi I can just use git without actually using th console, so pls ignore this");
+        System.out.println("Yet another tst to see colaboration mechanics");
     }
 }
 
