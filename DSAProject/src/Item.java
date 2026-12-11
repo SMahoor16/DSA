@@ -1,3 +1,12 @@
 public class Item{
-    private int attribute;
+    private String name;
+
+    public Item(){
+        Main.itemMap.put(this, 1);
+
+    }
+    
+    public String getName(){
+        return name;
+    }
 }
