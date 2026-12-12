@@ -8,7 +8,7 @@ public class Item{
     public Item(String name, double price, int quantity){
         this.name = name;
         this.price = price;
-        Main.itemMap.put(this, Main.itemMap.get(this)+quantity);
+        Main.itemMap.put(new Pair(this) , Main.itemMap.get(this)+quantity);
     }
 
     /*
@@ -31,7 +31,7 @@ public class Item{
         else if(value==4)
             this.value = "High Value";
 
-        Main.itemMap.put(this, Main.itemMap.get(this)+quantity);
+        Main.itemMap.put(new Pair(this) , Main.itemMap.get(this)+quantity);
     }
 
     //getters:
