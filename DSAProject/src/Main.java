@@ -4,18 +4,15 @@ import java.util.*;
 
 public class Main {
 
-    //set up the pairs for Java usage, these will be the keys in our HashMaps
-
     
 
-
-    public static HashMap<Pair, Integer> itemMap = new HashMap<>();
+    public static HashMap<String, Item> itemMap = new HashMap<>();
 
     public static void main(String[] args) {
         //Test for making an Item
-        Pair newItem = new Pair(new Item("Pen", 1.50, 5,1));
-        itemMap.put(newItem, 5000);
-        System.out.println(itemMap.get(newItem));
+        Item newItem = new Item("Pen", 1.5, 5,1);
+
+        System.out.println(itemMap.get("Pen").getPrice());
     }
 
 }

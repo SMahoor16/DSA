@@ -2,13 +2,14 @@ public class Item{
     private String name;
     private double price;
     private String value;
-
+    private int quantity;
 
 
     public Item(String name, double price, int quantity){
         this.name = name;
         this.price = price;
-        Main.itemMap.put(new Pair(this) , Main.itemMap.get(this)+quantity);
+        this.quantity = quantity;
+        Main.itemMap.put(this.name, this);
     }
 
     /*
@@ -31,12 +32,15 @@ public class Item{
         else if(value==4)
             this.value = "High Value";
 
-        Main.itemMap.put(new Pair(this) , Main.itemMap.get(this)+quantity);
+        Main.itemMap.put(this.name, this);
     }
 
     //getters:
     public String getName(){
         return name;
+    }
+    public int getQuantity(){
+        return quantity;
     }
     public String getValue(){
         return value;
@@ -66,6 +70,9 @@ public class Item{
         else{
             this.value = value;
         }
+    }
+    public void setQuantity(int quantity){
+        this.quantity = quantity;
     }
    public void setPrice(int price){
         this.price = price;
