@@ -39,10 +39,25 @@ public class Household{
    public void addRoom(Room r){
         roomMap.put(r.getName(), r);
         numberRooms+=1;
+        r.setHousehold(this);
+        //count the items already in the room
+        for(Pair p : r.itemMap.values()){
+          itemAdded(p.item, p.amount);
+        }
    }
    public void deleteRoom(Room r){
+          if(!roomMap.containsKey(r.getName())){
+            return;
+          }
+
           numberRooms -= 1;
-          roomMap.remove(c);
+          roomMap.remove(r.getName());
+          r.setHousehold(null);
+
+          //take the room's items one by one out of the global count
+          for(Pair p : r.itemMap.values()){
+            itemRemoved(p.item, p.amount);
+          }
    }
    public Room getRoom(String name){
         return roomMap.get(name);
@@ -55,16 +70,9 @@ public class Household{
 
 
    //behaviors from room:
-   public void addContainer(Container c, int added){
-        if(added+numberContainers>capacity){
-          //change to UX message
-          System.out.println("Error, this amount added would result in overflow");
-          return;
-        }
-        else{
+   public void addContainer(Container c){
         containerMap.put(c.getName(), c);
-        numberContainers+=added;
-        }
+        numberContainers+=1;
    }
    public void deleteContainer(Container c){
           numberContainers -= 1;
@@ -80,19 +88,15 @@ public class Household{
 
    //from container:
     public void addItem(Item i, int added){
-        if(added+numberItems>capacity){
-          //change to UX message
-          System.out.println("Error, this amount added would result in overflow");
-          return;
-        }
-        else{
-        itemMap.put(i.getName(), new Pair(i, itemMap.get(i.getName()).amount+added));
-        numberItems+=added;
-        }
+        itemAdded(i, added);
    }
    public void deleteItem(Item i){
-          numberItems-= itemMap.get(i.getName()).amount;
-          itemMap.remove(i.getName());
+          for(Room r : roomMap.values()){
+            r.deleteItem(i);
+          }
+          if(itemMap.containsKey(i.getName())){
+            itemRemoved(i, itemMap.get(i.getName()).amount);
+          }
    }
    public int getItemAmount(Item i){
         return itemMap.get(i.getName()).amount;
@@ -101,6 +105,17 @@ public class Household{
         return itemMap.get(name).item;
    }
    
+
+
+   //called by a room in this household when its items change
+   public void itemAdded(Item i, int added){
+        Container.addToMap(itemMap, i, added);
+        numberItems+=added;
+   }
+   public void itemRemoved(Item i, int removed){
+        Container.removeFromMap(itemMap, i, removed);
+        numberItems-=removed;
+   }
 
    /*
    Methods to add:

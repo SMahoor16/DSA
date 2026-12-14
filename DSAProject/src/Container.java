@@ -5,6 +5,7 @@ public class Container{
     private String name;
     private int capacity;
     private int numberItems;
+    private Room room;
 
 
    //Since Container is essentially just a hashmap,
@@ -23,6 +24,9 @@ public class Container{
    public void setName(String name){
      this.name = name;
    }
+   public void setRoom(Room room){
+     this.room = room;
+   }
    public void setCapacity(int capacity){
      //UX change
      System.out.println("Are you sure you want to change container capacity");
@@ -37,13 +41,22 @@ public class Container{
           return;
         }
         else{
-        itemMap.put(i.getName(), new Pair(i, itemMap.get(i.getName()).amount+added));
+        addToMap(itemMap, i, added);
         numberItems+=added;
+
+        //update the parent room's itemMap, which updates the household's
+        if(room!=null)
+          room.itemAdded(i, added);
         }
    }
    public void deleteItem(Item i){
-          numberItems-= itemMap.get(i.getName()).amount;
+          if(!itemMap.containsKey(i.getName()))
+            return;
+          int removed = itemMap.get(i.getName()).amount;
+          numberItems-= removed;
           itemMap.remove(i.getName());
+          if(room!=null)
+            room.itemRemoved(i, removed);
    }
    public int getItemAmount(Item i){
         return itemMap.get(i.getName()).amount;
@@ -60,6 +73,34 @@ public class Container{
    public int getNumberItems(){
      return this.numberItems;
    }
+
+
+  //Universalvhelpers for keeping every itemMap in sync:
+
+  //adds to an existing Pair, or makes a new one if the item isn't in the map yet
+  public static void addToMap(HashMap<String, Pair> map, Item i, int added){
+    if(map.containsKey(i.getName())){
+      map.get(i.getName()).amount+=added;
+    }
+    else{
+      map.put(i.getName(), new Pair(i, added));
+    }
+  }
+  //subtracts from a Pair, and removes it once the amount hits 0
+  public static void removeFromMap(HashMap<String, Pair> map, Item i, int removed){
+    if(!map.containsKey(i.getName())){
+      return;
+    }
+    Pair p = map.get(i.getName());
+    p.amount-=removed;
+    if(p.amount<=0){
+      map.remove(i.getName());
+    }
+   }
+
+
+
+
    /*
    Methods to add:
    double getPrice()

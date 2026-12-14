@@ -9,7 +9,7 @@ public class Room{
     //From Container
     public HashMap<String, Pair> itemMap = new HashMap<>();
     private int numberItems;
-
+    private Household household;
 
    
 
@@ -29,6 +29,9 @@ public class Room{
    public void setName(String name){
      this.name = name;
    } 
+   public void setHousehold(Household h){
+    this.household= h;
+   }
    public void setCapacity(int capacity){
      //UX change
      System.out.println("Are you sure you want to change container capacity");
@@ -45,11 +48,23 @@ public class Room{
         else{
         containerMap.put(c.getName(), c);
         numberContainers+=1;
+        c.setRoom(this);
+        //count the items already in the container to add to the room
+        for(Pair p : c.itemMap.values())
+          itemAdded(p.item, p.amount);
         }
    }
    public void deleteContainer(Container c){
+          if(!containerMap.containsKey(c.getName())){
+            return;
+          }
           numberContainers -= 1;
-          containerMap.remove(c);
+          containerMap.remove(c.getName());
+          c.setRoom(null);
+          //take the container's items out of this room's itemMap
+          for(Pair p : c.itemMap.values()){
+            itemRemoved(p.item, p.amount);
+          }
    }
    public Container getContainer(String name){
         return containerMap.get(name);
@@ -77,9 +92,15 @@ public class Room{
         numberItems+=added;
         }
    }
+   //a little different than in contianer
    public void deleteItem(Item i){
-          numberItems-= itemMap.get(i.getName()).amount;
-          itemMap.remove(i.getName());
+          for(Container c : containerMap.values()){
+            c.deleteItem(i);
+          }
+          //for any not in a container
+          if(itemMap.containsKey(i.getName())){
+            itemRemoved(i, itemMap.get(i.getName()).amount);
+          }
    }
    public int getItemAmount(Item i){
         return itemMap.get(i.getName()).amount;
@@ -87,6 +108,25 @@ public class Room{
    public Item getItem(String name){
         return itemMap.get(name).item;
    }
+
+
+
+   //called by a container in this room when its items change
+   public void itemAdded(Item i, int added){
+        Container.addToMap(itemMap, i, added);
+        numberItems+=added;
+        if(household!=null){
+          household.itemAdded(i, added);
+        }
+   }
+   public void itemRemoved(Item i, int removed){
+        Container.removeFromMap(itemMap, i, removed);
+        numberItems-=removed;
+        if(household!=null){
+          household.itemRemoved(i, removed);
+        }
+   }
+   
    
 
    /*
