@@ -14,8 +14,8 @@ public class Room{
    
 
    public Room(int capacity){
-        this.itemMap = null;
-        this.containerMap = null;
+        this.itemMap = new HashMap<>();
+        this.containerMap = new HashMap<>();
         this.capacity = capacity;
         this.numberItems = 0;
         this.numberContainers = 0;

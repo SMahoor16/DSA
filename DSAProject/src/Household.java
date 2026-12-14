@@ -19,11 +19,11 @@ public class Household{
    
 
    public Household(){
-        this.roomMap = null;
-        this.itemMap = null;
-        this.containerMap = null;
-        this.numberItems = 0;
-        this.numberContainers = 0;
+          this.roomMap = new HashMap<>();
+          this.containerMap = new HashMap<>();
+          this.containerMap = new HashMap<>();
+          this.numberItems = 0;
+          this.numberContainers = 0;
    }
    public Household(HashMap<String, Room> roomMap){
         this.roomMap = roomMap;
