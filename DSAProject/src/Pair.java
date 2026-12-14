@@ -1,11 +1,11 @@
 public class Pair {
-    String name;
+    int amount;
     Item pairItem;
 
     //Constructor:
-    public Pair(Item i){
+    public Pair(Item i, int a){
         this.pairItem = i;
-        name = i.getName();
+        amount =a;
     }
 
 }
