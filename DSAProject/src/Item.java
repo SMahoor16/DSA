@@ -9,7 +9,7 @@ public class Item{
         this.name = name;
         this.price = price;
         this.quantity = quantity;
-        Main.itemMap.put(this.name, this);
+         Main.itemMap.put(this.name , new Pair(this,quantity));
     }
 
     /*
@@ -32,7 +32,7 @@ public class Item{
         else if(value==4)
             this.value = "High Value";
 
-        Main.itemMap.put(this.name, this);
+        Main.itemMap.put(this.name , new Pair(this,quantity));
     }
 
     //getters:

@@ -1,10 +1,10 @@
 public class Pair {
-    int amount;
-    Item pairItem;
+    public int amount;
+    public Item item;
 
     //Constructor:
     public Pair(Item i, int a){
-        this.pairItem = i;
+        this.item = i;
         amount =a;
     }
 
