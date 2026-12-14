@@ -21,7 +21,7 @@ public class Household{
    public Household(){
           this.roomMap = new HashMap<>();
           this.containerMap = new HashMap<>();
-          this.containerMap = new HashMap<>();
+          this.itemMap = new HashMap<>();
           this.numberItems = 0;
           this.numberContainers = 0;
    }
