@@ -9,7 +9,6 @@ public class Item{
         this.name = name;
         this.price = price;
         this.quantity = quantity;
-        Household.itemMap.put(this.name , new Pair(this,quantity));
     }
 
     /*
@@ -31,8 +30,6 @@ public class Item{
             this.value = "Mid-High Value";
         else if(value==4)
             this.value = "High Value";
-
-        Main.itemMap.put(this.name , new Pair(this,quantity));
     }
 
     //getters:

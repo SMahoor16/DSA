@@ -75,8 +75,11 @@ public class Household{
         numberContainers+=1;
    }
    public void deleteContainer(Container c){
+          if(!containerMap.containsKey(c.getName())){
+            return;
+          }
           numberContainers -= 1;
-          containerMap.remove(c);
+          containerMap.remove(c.getName());
    }
    public Container getContainer(String name){
         return containerMap.get(name);

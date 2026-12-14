@@ -80,17 +80,9 @@ public class Room{
    }
 
 
-   //from container:
+   //from container, using helper methods:
     public void addItem(Item i, int added){
-        if(added+numberItems>capacity){
-          //change to UX message
-          System.out.println("Error, this amount added would result in overflow");
-          return;
-        }
-        else{
-        itemMap.put(i.getName(), new Pair(i, itemMap.get(i.getName()).amount+added));
-        numberItems+=added;
-        }
+        itemAdded(i, added);
    }
    //a little different than in contianer
    public void deleteItem(Item i){
