@@ -12,17 +12,16 @@ public class Household{
     private int numberContainers;
     
     //From Container
-    public HashMap<String, Pair> itemMap = new HashMap<>();
+    public static HashMap<String, Pair> itemMap = new HashMap<>();
     private int numberItems;
 
 
    
 
-   public Household(int capacity){
+   public Household(){
         this.roomMap = null;
         this.itemMap = null;
         this.containerMap = null;
-        this.capacity = capacity;
         this.numberItems = 0;
         this.numberContainers = 0;
    }
@@ -39,7 +38,7 @@ public class Household{
    //behaviors for household
    public void addRoom(Room r){
         roomMap.put(r.getName(), r);
-        roomMap+=1;
+        numberRooms+=1;
    }
    public void deleteRoom(Room r){
           numberRooms -= 1;

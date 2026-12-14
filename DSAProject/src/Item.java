@@ -9,7 +9,7 @@ public class Item{
         this.name = name;
         this.price = price;
         this.quantity = quantity;
-         Main.itemMap.put(this.name , new Pair(this,quantity));
+        Household.itemMap.put(this.name , new Pair(this,quantity));
     }
 
     /*
