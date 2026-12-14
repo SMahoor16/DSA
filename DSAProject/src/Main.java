@@ -3,12 +3,7 @@
 import java.util.*;
 
 public class Main {
-
     
-
-    public static HashMap<String, Pair> itemMap = new HashMap<>();
-
-
     public static void main(String[] args) {
         //Test for making an Item
         Item newItem = new Item("Pen", 1.5, 5,1);

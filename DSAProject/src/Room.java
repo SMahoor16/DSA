@@ -36,15 +36,15 @@ public class Room{
    }
 
    //behaviors specific to room:
-   public void addContainer(Container c, int added){
-        if(added+numberContainers>capacity){
+   public void addContainer(Container c){
+        if(1+numberContainers>capacity){
           //change to UX message
           System.out.println("Error, this amount added would result in overflow");
           return;
         }
         else{
         containerMap.put(c.getName(), c);
-        numberContainers+=added;
+        numberContainers+=1;
         }
    }
    public void deleteContainer(Container c){
