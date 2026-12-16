@@ -1,3 +1,4 @@
+package GUI;
 import java.awt.*;
 import javax.swing.*;
 public abstract class AddPanel extends JPanel {
@@ -5,7 +6,7 @@ public abstract class AddPanel extends JPanel {
     protected JTextField nameField = new JTextField();
     
     public AddPanel(){
-        setLayout(new FlowLayout(FlowLayout.CENTER));
+        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         add(new JLabel("Add an item:"));
         add(nameField);
         add(confirm);

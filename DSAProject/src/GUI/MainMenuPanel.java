@@ -1,11 +1,12 @@
+package GUI;
 import java.util.*;
 public class MainMenuPanel extends MenuPanel{
     public MainMenuPanel(MainFrame navigator){
-        super(new ArrayList<MenuOption>(List.of(
+        super(new ArrayList<>(List.of(
             new MenuOption("add", () -> {
                 navigator.setAction("add");
                 navigator.showScreen("type");
-                System.out.println("yeah");
+                System.out.println("test");
             }),
             new MenuOption("find", () -> {
                 navigator.setAction("find");

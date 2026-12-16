@@ -1,3 +1,4 @@
+package Entities;
 public class Pair {
     public int amount;
     public Item item;

@@ -1,4 +1,6 @@
+package GUI;
 import javax.swing.*;
+import Entities.Item;
 /**
  * Screen for adding items
  */
