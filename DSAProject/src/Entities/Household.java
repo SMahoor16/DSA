@@ -6,7 +6,7 @@ public class Household{
     //For Household:
      private String name;
      public HouseGraph graph = new HouseGraph("Household");
-    public int numberRooms;
+     public int numberRooms;
      public HashMap<String, Room> roomMap = new HashMap<>();
      public AutoComplete roomTrie;
 
@@ -47,6 +47,20 @@ public class Household{
         numberRooms+=1;
         roomTrie.addEntry(r.getName());
         r.setHousehold(this);
+        //Code for Graph: household -> room, plus whatever the room already holds
+        graph.addEdge(graph.getRoot(), HouseGraph.roomKey(r));
+        
+        //adds the string of the room and relationship to the graph
+        for(Container c : r.containerMap.values()){
+          String ck = HouseGraph.containerKey(c);
+          graph.addEdge(HouseGraph.roomKey(r), ck);
+
+          for(Pair p : c.itemMap.values()){
+            graph.addEdge(ck, HouseGraph.itemKey(p.item));
+          }
+          
+        }
+
         //Code for Graph: household -> room, plus whatever the room already holds
         graph.addEdge(graph.getRoot(), HouseGraph.roomKey(r));
         
