@@ -11,11 +11,12 @@ public class Container{
 
    //Since Container is essentially just a hashmap,
 
-   public Container(String name, int capacity){
+   Container(String name, int capacity, Room room){
         this.itemMap = new HashMap<>();
         this.capacity = capacity;
         this.name = name;
         this.numberItems = 0;
+        this.room = room;
    }
    public Container(HashMap<String, Pair> itemMap, int capacity){
         this.itemMap = itemMap;

@@ -14,7 +14,8 @@ public class Room{
 
    
 
-   public Room(int capacity){
+   Room(String name, int capacity){
+        this.name = name;
         this.itemMap = new HashMap<>();
         this.containerMap = new HashMap<>();
         this.capacity = capacity;

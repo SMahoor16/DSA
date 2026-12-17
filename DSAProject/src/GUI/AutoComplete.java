@@ -11,6 +11,7 @@ public class AutoComplete {
                 if(!(current.getChildren().containsKey(c))) current.addChild(new TrieNode(c));
                 current = current.getChildren().get(c);
             }
+            current.setEnd(true);
         }
     }
 
@@ -21,6 +22,32 @@ public class AutoComplete {
                 if(!(current.getChildren().containsKey(c))) current.addChild(new TrieNode(c));
                 current = current.getChildren().get(c);
             }
+            current.setEnd(true);
+    }
+
+    public void removeEntry(String entry){
+        removeEntry(root, entry, 0);
+    }
+
+    private boolean removeEntry(TrieNode node, String entry, int index) {
+        if (index == entry.length()) {
+            if (!node.isEnd()) {
+                return false; // Word wasn't in trie
+            }
+            node.setEnd(false);
+            return true;
+        }
+        char c = entry.charAt(index);
+        TrieNode child = node.getChildren().get(c);
+        if (child == null) {
+            return false; //word wasn't in trie
+        }
+        boolean removed = removeEntry(child, entry, index + 1);
+        // Remove only if no other words use
+        if (removed && !child.isEnd() && child.getChildren().isEmpty()) {
+            node.getChildren().remove(c);
+        }
+        return removed;
     }
 
     public ArrayList<String> buildWords(String prefix){
@@ -43,10 +70,11 @@ public class AutoComplete {
             curr.add(prefix);
             return;
         }
-        if(node.isEnd() || node.getChildren() == null || node.getChildren().isEmpty()){
+        if(node.getChildren() == null || node.getChildren().isEmpty()){
             curr.add(prefix + node.getPrefix());
             return;
         }
+        if(node.isEnd()) curr.add(prefix + node.getPrefix());
         for(TrieNode n : node.getChildren().values()){
             buildWords(prefix + node.getPrefix(), curr, n);
         }

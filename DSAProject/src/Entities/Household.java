@@ -1,28 +1,32 @@
 package Entities;
+import GUI.AutoComplete;
 import java.util.*;
 public class Household{
 
     //For Household:
-    private String name;
-    private int numberRooms;
-    public HashMap<String, Room> roomMap = new HashMap<>();
-    
+     private String name;
+     private int numberRooms;
+     public HashMap<String, Room> roomMap = new HashMap<>();
+     private AutoComplete roomTrie;
 
-    //From Room:
-    public HashMap<String, Container> containerMap = new HashMap<>();
-    private int numberContainers;
-    
-    //From Container
-    public static HashMap<String, Pair> itemMap = new HashMap<>();
-    private int numberItems;
-
+     //From Room:
+     public HashMap<String, Container> containerMap = new HashMap<>();
+     private int numberContainers;
+     private AutoComplete containerTrie;
+     //From Container
+     public static HashMap<String, Pair> itemMap = new HashMap<>();
+     private int numberItems;
+     private AutoComplete itemTrie;
 
    
 
    public Household(){
           this.roomMap = new HashMap<>();
+          roomTrie = new AutoComplete(new HashSet<>(roomMap.keySet()));
           this.containerMap = new HashMap<>();
+          containerTrie = new AutoComplete(new HashSet<>(containerMap.keySet()));
           this.itemMap = new HashMap<>();
+          itemTrie = new AutoComplete(new HashSet<>(itemMap.keySet()));
           this.numberItems = 0;
           this.numberContainers = 0;
    }
@@ -40,11 +44,19 @@ public class Household{
    public void addRoom(Room r){
         roomMap.put(r.getName(), r);
         numberRooms+=1;
+        roomTrie.addEntry(r.getName());
         r.setHousehold(this);
         //count the items already in the room
         for(Pair p : r.itemMap.values()){
           itemAdded(p.item, p.amount);
         }
+   }
+   //room factory
+   public void addRoom(String name, int capacity){
+      Room r = new Room(name, capacity);
+      r.setHousehold(this);
+      roomTrie.addEntry(r.getName());
+      numberRooms++;
    }
    public void deleteRoom(Room r){
           if(!roomMap.containsKey(r.getName())){
@@ -53,6 +65,7 @@ public class Household{
 
           numberRooms -= 1;
           roomMap.remove(r.getName());
+          roomTrie.removeEntry(r.getName());
           r.setHousehold(null);
 
           //take the room's items one by one out of the global count
@@ -75,6 +88,14 @@ public class Household{
         containerMap.put(c.getName(), c);
         numberContainers+=1;
    }
+   //Container factory
+   public void addContainer(String name, int capacity, String roomName){
+      Room r = roomMap.get(roomName);
+      if(roomMap == null) throw new NoSuchElementException();
+      Container c = new Container(name, capacity, r);
+      containerMap.put(c.getName(),c);
+      numberContainers++;
+   }
    public void deleteContainer(Container c){
           if(!containerMap.containsKey(c.getName())){
             return;
@@ -94,6 +115,14 @@ public class Household{
     public void addItem(Item i, int added){
         itemAdded(i, added);
    }
+   //item factory
+    public void addItem(String name, double price, int quantity, int value, String containerName){
+      Container container = containerMap.get(containerName);
+      if(container == null) throw new NoSuchElementException();
+      Item i = new Item(name, price, value, quantity, container);
+      itemAdded(i, quantity);
+      itemTrie.addEntry(i.getName());
+    }
    public void deleteItem(Item i){
           for(Room r : roomMap.values()){
             r.deleteItem(i);

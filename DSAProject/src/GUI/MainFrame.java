@@ -14,7 +14,7 @@ public class MainFrame extends JFrame {
         setSize(400,240);
         setLocationRelativeTo(null);
         add(screens);
-        MenuPanel mainMenu = new MenuPanel(new ArrayList<>(java.util.List.of(
+        MenuPanel mainMenu = new MenuPanel("HomeIndexer", new ArrayList<>(java.util.List.of(
             new MenuOption("add", () -> {
                 this.setAction("add");
                 this.showScreen("type");
@@ -25,7 +25,7 @@ public class MainFrame extends JFrame {
                 this.showScreen("type");
             })
         )));
-        MenuPanel typeSelectMenu = new MenuPanel(new ArrayList<MenuOption>(List.of(
+        MenuPanel typeSelectMenu = new MenuPanel("What type of object are you selecting?", new ArrayList<MenuOption>(List.of(
             new MenuOption("item", () -> {
                 this.setType("item");
                 this.showScreen(this.getAction() + this.getType_());
@@ -40,8 +40,9 @@ public class MainFrame extends JFrame {
             })
         )));
         screens.add(mainMenu, "main");
-        screens.add(new AddItemPanel(), "additem");
-        screens.add(new AddContainerPanel(), "addcontainer");
+        screens.add(new AddItemPanel(this), "additem");
+        screens.add(new AddContainerPanel(this), "addcontainer");
+        screens.add(new AddRoomPanel(this), "addroom");
         screens.add(typeSelectMenu, "type");
         cards.show(screens, "main");
     }

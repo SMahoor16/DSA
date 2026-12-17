@@ -4,7 +4,7 @@ public class Item{
     private double price;
     private String value;
     private int quantity;
-
+    private Container container;
 
     public Item(String name, double price, int quantity){
         this.name = name;
@@ -19,10 +19,11 @@ public class Item{
         3: mid-high value
         4: High Value
      */
-    public Item(String name, double price, int quantity, int value){
+    Item(String name, double price, int quantity, int value, Container container){
         this.name = name;
         this.price = price;
-
+        this.quantity = quantity;
+        this.container = container;
         if(value==1)
             this.value = "Low Value";
         else if(value==2)
@@ -63,6 +64,7 @@ public class Item{
     public void setValue(String value){
         if(!(value.equals("Low Value")||value.equals("Low-Mid Value")||value.equals("Mid-High Value")||value.equals("High Value"))){
             //change this to GUI message
+            //I just used a dropdown
             System.out.println("Invalid Input");
         }
         else{
