@@ -4,6 +4,7 @@ public class Household{
 
     //For Household:
     private String name;
+    public HouseGraph graph = new HouseGraph("Household");
     private int numberRooms;
     public HashMap<String, Room> roomMap = new HashMap<>();
     
@@ -41,6 +42,20 @@ public class Household{
         roomMap.put(r.getName(), r);
         numberRooms+=1;
         r.setHousehold(this);
+        //Code for Graph: household -> room, plus whatever the room already holds
+        graph.addEdge(graph.getRoot(), HouseGraph.roomKey(r));
+        
+        //adds the string of the room and relationship to the graph
+        for(Container c : r.containerMap.values()){
+          String ck = HouseGraph.containerKey(c);
+          graph.addEdge(HouseGraph.roomKey(r), ck);
+
+          for(Pair p : c.itemMap.values()){
+            graph.addEdge(ck, HouseGraph.itemKey(p.item));
+          }
+          
+        }
+
         //count the items already in the room
         for(Pair p : r.itemMap.values()){
           itemAdded(p.item, p.amount);
@@ -53,6 +68,9 @@ public class Household{
 
           numberRooms -= 1;
           roomMap.remove(r.getName());
+          //Code for Graph: household -> room, plus everything the room holds
+          //removes the string of the room and its relationships from the graph
+          graph.removeSubtree(graph.getRoot(), HouseGraph.roomKey(r));
           r.setHousehold(null);
 
           //take the room's items one by one out of the global count
@@ -79,6 +97,7 @@ public class Household{
           if(!containerMap.containsKey(c.getName())){
             return;
           }
+
           numberContainers -= 1;
           containerMap.remove(c.getName());
    }
@@ -98,6 +117,7 @@ public class Household{
           for(Room r : roomMap.values()){
             r.deleteItem(i);
           }
+
           if(itemMap.containsKey(i.getName())){
             itemRemoved(i, itemMap.get(i.getName()).amount);
           }

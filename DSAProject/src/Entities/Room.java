@@ -50,6 +50,18 @@ public class Room{
         containerMap.put(c.getName(), c);
         numberContainers+=1;
         c.setRoom(this);
+        //Code for Graph: room -> container, plus whatever the container already holds
+        if(household!=null){
+          String ck = HouseGraph.containerKey(c);
+          household.graph.addEdge(HouseGraph.roomKey(this), ck);
+
+          //adds the string of each item in the container and its relationship to the graph
+          for(Pair p : c.itemMap.values()){
+            household.graph.addEdge(ck, HouseGraph.itemKey(p.item));
+          }
+
+        }
+
         //count the items already in the container to add to the room
         for(Pair p : c.itemMap.values())
           itemAdded(p.item, p.amount);
@@ -59,13 +71,25 @@ public class Room{
           if(!containerMap.containsKey(c.getName())){
             return;
           }
+
           numberContainers -= 1;
           containerMap.remove(c.getName());
+
+          //Code for Graph: room -> container, plus everything the container holds
+          if(household!=null){
+            //removes the string of the container and its relationships from the graph
+            household.graph.removeSubtree(HouseGraph.roomKey(this), HouseGraph.containerKey(c));
+          }
+
           c.setRoom(null);
+
           //take the container's items out of this room's itemMap
           for(Pair p : c.itemMap.values()){
             itemRemoved(p.item, p.amount);
           }
+   }
+   public Household getHousehold(){
+     return this.household;
    }
    public Container getContainer(String name){
         return containerMap.get(name);
@@ -90,6 +114,7 @@ public class Room{
           for(Container c : containerMap.values()){
             c.deleteItem(i);
           }
+
           //for any not in a container
           if(itemMap.containsKey(i.getName())){
             itemRemoved(i, itemMap.get(i.getName()).amount);

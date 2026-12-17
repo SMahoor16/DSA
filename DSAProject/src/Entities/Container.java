@@ -46,6 +46,12 @@ public class Container{
         addToMap(itemMap, i, added);
         numberItems+=added;
 
+        //Code for Graph: container -> item (a set, so adding more of an item doesn't duplicate it)
+        if(household()!=null){
+          //adds the string of the item and its relationship to the graph
+          household().graph.addEdge(HouseGraph.containerKey(this), HouseGraph.itemKey(i));
+        }
+
         //update the parent room's itemMap, which updates the household's
         if(room!=null)
           room.itemAdded(i, added);
@@ -54,9 +60,17 @@ public class Container{
    public void deleteItem(Item i){
           if(!itemMap.containsKey(i.getName()))
             return;
+
           int removed = itemMap.get(i.getName()).amount;
           numberItems-= removed;
           itemMap.remove(i.getName());
+
+          //Code for Graph: container -> item
+          if(household()!=null){
+            //removes the string of the item and its relationship from the graph
+            household().graph.removeEdge(HouseGraph.containerKey(this), HouseGraph.itemKey(i));
+          }
+
           if(room!=null)
             room.itemRemoved(i, removed);
    }
@@ -65,6 +79,18 @@ public class Container{
    }
    public Item getItem(String name){
         return itemMap.get(name).item;
+   }
+   public Room getRoom(){
+     return this.room;
+   }
+   //the household this container lives in, or null if not attached yet
+   private Household household(){
+     if(room==null){
+       return null;
+     }
+     else{
+       return room.getHousehold();
+     }
    }
    public String getName(){
      return this.name;
