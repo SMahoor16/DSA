@@ -36,7 +36,7 @@ public class AddRoomPanel extends AddPanel{
             errorLabel.setVisible(true);
             return;
         }
-        Room room = new Room(name, 10);
-        System.out.println("Item added: " + room.getName());
+        house.addRoom(name, capacity);
+        System.out.println("Item added: " + name);
     }
 }

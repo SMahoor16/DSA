@@ -3,7 +3,6 @@ package GUI;
 import Entities.*;
 import java.awt.*;
 import java.util.NoSuchElementException;
-
 import javax.swing.*;
 
 /** Form for creating an item with all of its values. */
@@ -76,12 +75,12 @@ public class AddItemPanel extends AddPanel {
         }
 
          try{
-            house.addItem(name, quantity, roomName);
+            house.addItem(name,price, quantity, value, containerName);
         }
         catch(NoSuchElementException e){
             hasError = true;
-            roomErrors.show(roomMessages, "nonexist");
-            roomMessages.setVisible(true);
+            containerErrors.show(containerMessages, "nonexist");
+            containerMessages.setVisible(true);
         }
         errorLabel.setVisible(false);
         System.out.println("Item added: " + name);

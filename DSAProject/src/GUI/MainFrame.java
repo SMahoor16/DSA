@@ -1,4 +1,5 @@
 package GUI;
+import Entities.*;
 import java.awt.*;
 import java.util.*;
 import java.util.List;
@@ -8,7 +9,7 @@ public class MainFrame extends JFrame {
     private final JPanel screens = new JPanel(cards);
     private String action = "";
     private String type = "";
-    public MainFrame(){
+    public MainFrame(Household house){
         super("Main");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(400,240);
@@ -40,9 +41,12 @@ public class MainFrame extends JFrame {
             })
         )));
         screens.add(mainMenu, "main");
-        screens.add(new AddItemPanel(this), "additem");
-        screens.add(new AddContainerPanel(this), "addcontainer");
-        screens.add(new AddRoomPanel(this), "addroom");
+        screens.add(new AddItemPanel(this, house), "additem");
+        screens.add(new AddContainerPanel(this, house), "addcontainer");
+        screens.add(new AddRoomPanel(this, house), "addroom");
+        screens.add(new SearchPanel(this, house, "item"), "finditem");
+        screens.add(new SearchPanel(this, house, "container"), "findcontainer");
+        screens.add(new SearchPanel(this, house, "room"), "findroom");
         screens.add(typeSelectMenu, "type");
         cards.show(screens, "main");
     }

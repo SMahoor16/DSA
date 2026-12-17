@@ -16,6 +16,7 @@ public class AutoComplete {
     }
 
     public void addEntry(String entry){
+        if (entry == null) return;
         TrieNode current = root;
         char[] chars = entry.toCharArray();
             for(char c : chars){
@@ -26,6 +27,7 @@ public class AutoComplete {
     }
 
     public void removeEntry(String entry){
+        if (entry == null) return;
         removeEntry(root, entry, 0);
     }
 
@@ -51,18 +53,15 @@ public class AutoComplete {
     }
 
     public ArrayList<String> buildWords(String prefix){
+        ArrayList<String> words = new ArrayList<>();
+        if (prefix == null) return words;
         TrieNode start = root;
-        try {
-            char[] chars = prefix.toCharArray();
-            for(char c : chars){
-                start = start.getChildren().get(c);
-            }
-            ArrayList<String> words = new ArrayList<>();
-            buildWords(prefix.substring(0, prefix.length() - 1), words, start);
-            return words;
-        } catch (Exception e) {
-            return null;
+        for (char c : prefix.toCharArray()) {
+            start = start.getChildren().get(c);
+            if (start == null) return words;
         }
+        buildWords(prefix, words, start);
+        return words;
     }
 
     private void buildWords(String prefix, ArrayList<String> curr, TrieNode node){
@@ -70,13 +69,11 @@ public class AutoComplete {
             curr.add(prefix);
             return;
         }
-        if(node.getChildren() == null || node.getChildren().isEmpty()){
-            curr.add(prefix + node.getPrefix());
-            return;
-        }
-        if(node.isEnd()) curr.add(prefix + node.getPrefix());
+        String word = node == null || node.getPrefix() == null ? prefix : prefix + node.getPrefix();
+        if(node == null) return;
+        if(node.isEnd()) curr.add(word);
         for(TrieNode n : node.getChildren().values()){
-            buildWords(prefix + node.getPrefix(), curr, n);
+            buildWords(word, curr, n);
         }
     }
 }
@@ -95,7 +92,7 @@ class TrieNode{
         this.prefix = prefix;
         this.isEnd = isEnd;
     }
-    public char getPrefix(){
+    public Character getPrefix(){
         return prefix;
     }
     public void setPrefix(char prefix){
