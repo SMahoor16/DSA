@@ -6,18 +6,18 @@ public class Household{
     //For Household:
      private String name;
      public HouseGraph graph = new HouseGraph("Household");
-    private int numberRooms;
+    public int numberRooms;
      public HashMap<String, Room> roomMap = new HashMap<>();
-     private AutoComplete roomTrie;
+     public AutoComplete roomTrie;
 
      //From Room:
      public HashMap<String, Container> containerMap = new HashMap<>();
      private int numberContainers;
-     private AutoComplete containerTrie;
+     public AutoComplete containerTrie;
      //From Container
      public static HashMap<String, Pair> itemMap = new HashMap<>();
      private int numberItems;
-     private AutoComplete itemTrie;
+     public AutoComplete itemTrie;
 
    
 

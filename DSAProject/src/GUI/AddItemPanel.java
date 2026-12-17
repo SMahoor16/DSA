@@ -75,12 +75,16 @@ public class AddItemPanel extends AddPanel {
         }
 
          try{
-            house.addItem(name,price, quantity, value, containerName);
+            house.addItem(name, price, quantity, value, containerName);
         }
         catch(NoSuchElementException e){
             hasError = true;
             containerErrors.show(containerMessages, "nonexist");
             containerMessages.setVisible(true);
+        }
+        if(hasError){
+            errorLabel.setVisible(true);
+            return;
         }
         errorLabel.setVisible(false);
         System.out.println("Item added: " + name);

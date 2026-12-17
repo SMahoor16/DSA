@@ -58,6 +58,7 @@ public class AddContainerPanel extends AddPanel{
             errorLabel.setVisible(true);
             return;
         }
+        errorLabel.setVisible(false);
         System.out.println("Item added: " + name);
     }
 }
