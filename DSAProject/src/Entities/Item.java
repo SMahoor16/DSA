@@ -19,7 +19,7 @@ public class Item{
         3: mid-high value
         4: High Value
      */
-    public Item(String name, double price,int quantity, int value){
+    public Item(String name, double price, int quantity, int value){
         this.name = name;
         this.price = price;
 

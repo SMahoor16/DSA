@@ -2,7 +2,6 @@ package GUI;
 import java.awt.*;
 import java.util.*;
 import java.util.List;
-
 import javax.swing.*;
 public class MainFrame extends JFrame {
     private final CardLayout cards = new CardLayout();
@@ -42,6 +41,7 @@ public class MainFrame extends JFrame {
         )));
         screens.add(mainMenu, "main");
         screens.add(new AddItemPanel(), "additem");
+        screens.add(new AddContainerPanel(), "addcontainer");
         screens.add(typeSelectMenu, "type");
         cards.show(screens, "main");
     }
