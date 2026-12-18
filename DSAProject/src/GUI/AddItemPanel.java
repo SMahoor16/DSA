@@ -1,6 +1,5 @@
 package GUI;
 
-import Entities.*;
 import java.awt.*;
 import java.util.NoSuchElementException;
 import javax.swing.*;
@@ -25,8 +24,8 @@ public class AddItemPanel extends AddPanel {
     private final CardLayout containerErrors = new CardLayout();
     private final JPanel containerMessages = new JPanel(containerErrors);
 
-    public AddItemPanel(MainFrame navigator, Household house) {
-        super("Add an item:", navigator, house);
+    public AddItemPanel(MainFrame navigator) {
+        super("Add an item:", navigator);
         priceMessages.add(new JLabel("Must be nonnegative num."), "invalid");
         quantityMessages.add(new JLabel("Must be positive int."), "invalid");
         containerMessages.add(new JLabel("Container doesn't exist"), "nonexist");

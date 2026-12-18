@@ -84,7 +84,9 @@ public class Household{
    public void addRoom(String name, int capacity){
       Room r = new Room(name, capacity);
       r.setHousehold(this);
+      roomMap.put(name, r);
       roomTrie.addEntry(r.getName());
+      System.out.println(roomTrie.buildWords(""));
       numberRooms++;
    }
    public void deleteRoom(Room r){
@@ -122,7 +124,7 @@ public class Household{
    //Container factory
    public void addContainer(String name, int capacity, String roomName){
       Room r = roomMap.get(roomName);
-      if(roomMap == null) throw new NoSuchElementException();
+      if(r == null) throw new NoSuchElementException();
       Container c = new Container(name, capacity, r);
       containerMap.put(c.getName(),c);
       numberContainers++;

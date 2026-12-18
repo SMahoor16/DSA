@@ -1,14 +1,13 @@
 package GUI;
 
-import Entities.*;
 import java.awt.*;
 import javax.swing.*;
 public class AddRoomPanel extends AddPanel{
     private JTextField capacityField = new JTextField();
     private CardLayout capacityErrors = new CardLayout();
     private JPanel capacityMessages = new JPanel(capacityErrors);
-    public AddRoomPanel(MainFrame navigator, Household house){
-        super("Add a Room:", navigator, house);
+    public AddRoomPanel(MainFrame navigator){
+        super("Add a Room:", navigator);
         capacityMessages.add(new JLabel("Must be a positive int."), "invalid");
         capacityMessages.setVisible(false);
         addField("Capacity:", capacityField, capacityMessages);

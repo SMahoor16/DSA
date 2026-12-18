@@ -1,6 +1,5 @@
 package GUI;
 
-import Entities.*;
 import java.awt.*;
 import java.util.NoSuchElementException;
 import javax.swing.*;
@@ -9,11 +8,12 @@ public class AddContainerPanel extends AddPanel{
     private CardLayout capacityErrors = new CardLayout();
     private JPanel capacityMessages = new JPanel(capacityErrors);
 
-    private final JTextField roomField = new JTextField();
+    private AutoCompleteField roomField;
     private final CardLayout roomErrors = new CardLayout();
     private final JPanel roomMessages = new JPanel(roomErrors);
-    public AddContainerPanel(MainFrame navigator, Household house){
-        super("Add a container:", navigator, house);
+    public AddContainerPanel(MainFrame navigator){
+        super("Add a container:", navigator);
+        roomField = new AutoCompleteField(navigator.getHousehold().roomTrie);
         capacityMessages.add(new JLabel("Must be a positive int."), "invalid");
         roomMessages.add(new JLabel("Room doesn't exist"), "nonexist");
         roomMessages.setVisible(false);
@@ -31,7 +31,7 @@ public class AddContainerPanel extends AddPanel{
         boolean hasError = false;
         String name = nameField.getText().trim();
         Integer capacity = parsePositiveInt(capacityField.getText().trim());
-        String roomName = roomField.getText().trim();
+        String roomName = ((String)roomField.getEditor().getItem()).trim();
         if(name.isEmpty()){
             hasError = true;
             nameErrors.show(nameMessages, "empty");

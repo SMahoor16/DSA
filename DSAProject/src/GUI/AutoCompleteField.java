@@ -5,25 +5,34 @@ import javax.swing.event.*;
 public class AutoCompleteField extends JComboBox<String>{
     JTextField field;
     AutoComplete trie;
+    private boolean updatingDropdown;
     public AutoCompleteField(AutoComplete trie){
         setEditable(true);
         this.trie = trie;
         field = (JTextField) getEditor().getEditorComponent();
         field.getDocument().addDocumentListener(new DocumentListener() {
-            public void insertUpdate(DocumentEvent e) {updateDropdown();}
-            public void removeUpdate(DocumentEvent e) {updateDropdown();}
-            public void changedUpdate(DocumentEvent e) {updateDropdown();}
+            public void insertUpdate(DocumentEvent e) {if(!updatingDropdown)updateDropdown();}
+            public void removeUpdate(DocumentEvent e) {if(!updatingDropdown)updateDropdown();}
+            public void changedUpdate(DocumentEvent e) {if(!updatingDropdown)updateDropdown();}
         });
     }
 
     private void updateDropdown(){
-        String prefix = field.getText();
-        DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
-        for(String s : trie.buildWords(prefix)){
-            model.addElement(s);
-        }
-        setModel(model);
-        setSelectedItem(prefix);
-        if(!prefix.isEmpty() && model.getSize() > 0) showPopup();
+        SwingUtilities.invokeLater(()->{
+            String prefix = field.getText();
+            DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
+            for(String s : trie.buildWords(prefix)){
+                model.addElement(s);
+            }
+            updatingDropdown = true;
+            try {
+                setModel(model);
+                setSelectedItem(prefix);
+            }finally{
+                updatingDropdown = false;
+            }
+            if(!prefix.isEmpty() && model.getSize() > 0) showPopup();
+            else hidePopup();
+        });
     }
 }

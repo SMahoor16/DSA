@@ -2,53 +2,61 @@ package GUI;
 
 import Entities.*;
 import java.awt.*;
-import java.util.*;
 import javax.swing.*;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 
 /** Looks up an object by name in the selected Household map. */
-public class SearchPanel extends AddPanel {
-    private final Household house;
-    private final MainFrame navigator;
-    private final String type;
-    private final JTextField searchBox = new JTextField();
-    private final JPanel searches = new JPanel();
-    private final JLabel result = new JLabel(" ");
+public class SearchPanel extends JPanel {
+    private Household house;
+    private MainFrame navigator;
+    private String type;
+    private AutoCompleteField searchBox;
+    private JButton confirm = new JButton("confirm");
+    private JButton back = new JButton("back");
     private boolean refreshingSuggestions;
 
-    public SearchPanel(MainFrame navigator, Household house, String type){
-        super("find item", navigator, house);
+    public SearchPanel(MainFrame navigator, String type){
         this.navigator = navigator;
-        this.house = house;
+        this.house = navigator.getHousehold();
         this.type = type;
-
-        end();
-        
-    }
-
-    private Set<String> names() {
-        if ("room".equals(type)) return house.roomMap.keySet();
-        if ("container".equals(type)) return house.containerMap.keySet();
-        if ("item".equals(type)) return Household.itemMap.keySet();
-        return Collections.emptySet();
-    }
-
-    protected void add(){
-
-    }
-
-    private void findObject() {
-        String name = nameField.getText().trim();
-        if (name.isEmpty()) {
-            result.setText("Enter a name to search.");
-            return;
+        AutoComplete boxCompleter;
+        switch(type){
+            case "item" -> boxCompleter = house.itemTrie;
+            case "container" -> boxCompleter = house.containerTrie;
+            case "room" -> boxCompleter = house.roomTrie;
+            default -> boxCompleter = house.itemTrie;
         }
-        Item find = Household.itemMap.get(name).item;
-        if (find == null){
-            for(String s : house.itemTrie.buildWords(name) ){
-                searches.add(new JLabel(s));
-            }
-        }
+        searchBox = new AutoCompleteField(boxCompleter);
+        setLayout(new GridBagLayout());
+        JLabel heading = new JLabel("Search for " + type + "s");
+        heading.setFont(heading.getFont().deriveFont(18f));
+        GridBagConstraints headingConstraints = constraints(0, 0);
+        headingConstraints.anchor = GridBagConstraints.LINE_START;
+        add(heading, headingConstraints);
+        GridBagConstraints searchBoxConstraints = constraints(0,1);
+        searchBoxConstraints.anchor = GridBagConstraints.LINE_START;
+        searchBoxConstraints.weightx = 1;
+        searchBoxConstraints.fill = GridBagConstraints.HORIZONTAL;
+        add(searchBox, searchBoxConstraints);
+        confirm.addActionListener(event -> confirm());
+        GridBagConstraints confirmConstraints = constraints(0,2);
+        confirmConstraints.anchor = GridBagConstraints.CENTER;
+        add(confirm, confirmConstraints);
+        back.addActionListener(event -> navigator.showScreen("main"));
+        GridBagConstraints backConstraints = constraints(1, 2);
+        confirmConstraints.anchor = GridBagConstraints.LINE_END;
+        add(back, backConstraints);
+
+    }
+
+    private void confirm() {
+        System.out.println("found it");
+    }
+
+    private GridBagConstraints constraints(int column, int row) {
+        GridBagConstraints c = new GridBagConstraints();
+        c.gridx = column;
+        c.gridy = row;
+        c.insets = new Insets(5, 10, 5, 10);
+        return c;
     }
 }

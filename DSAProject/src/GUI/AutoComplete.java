@@ -52,8 +52,8 @@ public class AutoComplete {
         return removed;
     }
 
-    public ArrayList<String> buildWords(String prefix){
-        ArrayList<String> words = new ArrayList<>();
+    public HashSet<String> buildWords(String prefix){
+        HashSet<String> words = new HashSet<>();
         if (prefix == null) return words;
         TrieNode start = root;
         for (char c : prefix.toCharArray()) {
@@ -64,16 +64,12 @@ public class AutoComplete {
         return words;
     }
 
-    private void buildWords(String prefix, ArrayList<String> curr, TrieNode node){
-        if(node == null) {
+    private void buildWords(String prefix, HashSet<String> curr, TrieNode node){
+        if(node.isEnd()) {
             curr.add(prefix);
-            return;
         }
-        String word = node == null || node.getPrefix() == null ? prefix : prefix + node.getPrefix();
-        if(node == null) return;
-        if(node.isEnd()) curr.add(word);
         for(TrieNode n : node.getChildren().values()){
-            buildWords(word, curr, n);
+            buildWords(prefix + n.getPrefix(), curr, n);
         }
     }
 }
@@ -84,19 +80,19 @@ class TrieNode{
     private boolean isEnd;
 
     public TrieNode(Character prefix){
-        this.prefix = prefix;
+        this.prefix = toLowerCase(prefix);
         isEnd = false;
     }
 
     public TrieNode(Character prefix, boolean isEnd){
-        this.prefix = prefix;
+        this.prefix = toLowerCase(prefix);
         this.isEnd = isEnd;
     }
     public Character getPrefix(){
         return prefix;
     }
     public void setPrefix(char prefix){
-        this.prefix = prefix;
+        this.prefix = toLowerCase(prefix);
     }
 
     public HashMap<Character, TrieNode> getChildren(){
@@ -113,6 +109,11 @@ class TrieNode{
 
     public boolean isEnd() {
         return isEnd;
+    }
+
+    private static Character toLowerCase(Character c){
+        if(c == null) return c;
+        else return Character.toLowerCase(c);
     }
 
    /*  @Override

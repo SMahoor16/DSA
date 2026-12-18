@@ -14,8 +14,8 @@ public abstract class AddPanel extends JPanel {
     protected final JLabel errorLabel = new JLabel("Invalid input. Check fields and try again.");
     private int nextRow;
     protected Household house;
-    protected AddPanel(String title, MainFrame navigator, Household house) {
-        this.house = house;
+    protected AddPanel(String title, MainFrame navigator) {
+        this.house = navigator.getHousehold();
         setLayout(new GridBagLayout());
         JLabel heading = new JLabel(title);
         heading.setFont(heading.getFont().deriveFont(18f));

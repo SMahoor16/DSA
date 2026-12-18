@@ -7,10 +7,12 @@ import javax.swing.*;
 public class MainFrame extends JFrame {
     private final CardLayout cards = new CardLayout();
     private final JPanel screens = new JPanel(cards);
+    private Household house;
     private String action = "";
     private String type = "";
     public MainFrame(Household house){
         super("Main");
+        this.house = house;
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(400,240);
         setLocationRelativeTo(null);
@@ -41,16 +43,17 @@ public class MainFrame extends JFrame {
             })
         )));
         screens.add(mainMenu, "main");
-        screens.add(new AddItemPanel(this, house), "additem");
-        screens.add(new AddContainerPanel(this, house), "addcontainer");
-        screens.add(new AddRoomPanel(this, house), "addroom");
-        screens.add(new SearchPanel(this, house, "item"), "finditem");
-        screens.add(new SearchPanel(this, house, "container"), "findcontainer");
-        screens.add(new SearchPanel(this, house, "room"), "findroom");
+        screens.add(new AddItemPanel(this), "additem");
+        screens.add(new AddContainerPanel(this), "addcontainer");
+        screens.add(new AddRoomPanel(this), "addroom");
+        screens.add(new SearchPanel(this, "item"), "finditem");
+        screens.add(new SearchPanel(this, "container"), "findcontainer");
+        screens.add(new SearchPanel(this, "room"), "findroom");
         screens.add(typeSelectMenu, "type");
         cards.show(screens, "main");
     }
 
+    public Household getHousehold(){ return house; }
     public String getAction() { return action; }
     public String getType_() { return type; }
     public void setAction(String action){ 
