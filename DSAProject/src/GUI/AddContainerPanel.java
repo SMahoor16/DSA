@@ -1,21 +1,24 @@
 package GUI;
 
+import Entities.*;
 import java.awt.*;
-import java.util.NoSuchElementException;
 import javax.swing.*;
+/** Screen for adding containers */
 public class AddContainerPanel extends AddPanel{
-    private JTextField capacityField = new JTextField();
-    private CardLayout capacityErrors = new CardLayout();
-    private JPanel capacityMessages = new JPanel(capacityErrors);
+    protected JTextField capacityField = new JTextField();
+    protected CardLayout capacityErrors = new CardLayout();
+    protected JPanel capacityMessages = new JPanel(capacityErrors);
 
-    private AutoCompleteField roomField;
-    private final CardLayout roomErrors = new CardLayout();
-    private final JPanel roomMessages = new JPanel(roomErrors);
-    public AddContainerPanel(MainFrame navigator){
+    protected AutoCompleteField roomField;
+    protected final CardLayout roomErrors = new CardLayout();
+    protected final JPanel roomMessages = new JPanel(roomErrors);
+    /** Creates a panel for adding a container. */
+    public AddContainerPanel(MainFrame navigator, String title){
         super("Add a container:", navigator);
         roomField = new AutoCompleteField(navigator.getHousehold().roomTrie);
         capacityMessages.add(new JLabel("Must be a positive int."), "invalid");
         roomMessages.add(new JLabel("Room doesn't exist"), "nonexist");
+        roomMessages.add(new JLabel("Room Overflow: Room Capacity reached"), "overflow");
         roomMessages.setVisible(false);
         capacityMessages.setVisible(false);
         addField("Capacity:", capacityField, capacityMessages);
@@ -24,6 +27,7 @@ public class AddContainerPanel extends AddPanel{
     }
 
     @Override
+    /**override for parent method void add() */
     protected void add(){
         nameMessages.setVisible(false);
         capacityMessages.setVisible(false);
@@ -37,28 +41,34 @@ public class AddContainerPanel extends AddPanel{
             nameErrors.show(nameMessages, "empty");
             nameMessages.setVisible(true);
         }
+        Entities.Container i = house.containerMap.get(name);
+        if(i != null){
+            nameMessages.setVisible(true);
+            nameErrors.show(nameMessages, "dupe");
+            hasError = true;
+        }
         if(capacity == null){
             hasError = true;
             capacityErrors.show(capacityMessages, "invalid");
             capacityMessages.setVisible(true);
         }
-        if(hasError){
-            errorLabel.setVisible(true);
-            return;
-        }
-        try{
-            house.addContainer(name, capacity, roomName);
-        }
-        catch(NoSuchElementException e){
+        Room r = house.getRoom(roomName);
+        if(r == null){
             hasError = true;
             roomErrors.show(roomMessages, "nonexist");
+            roomMessages.setVisible(true);
+        }
+        else if(r.getCapacity() <= r.getNumberContainers()){
+            hasError = true;
+            roomErrors.show(roomMessages, "overflow");
             roomMessages.setVisible(true);
         }
         if(hasError){
             errorLabel.setVisible(true);
             return;
         }
+        house.addContainer(name, capacity, roomName);
         errorLabel.setVisible(false);
-        System.out.println("Item added: " + name);
+        System.out.println("Container added: " + name);
     }
 }

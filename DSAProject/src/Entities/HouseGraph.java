@@ -1,5 +1,6 @@
 package Entities;
 import java.util.*;
+/** Graph of house: unfinished */
 public class HouseGraph{
 
     //Adjacency list: each node maps to the set of its children
@@ -8,6 +9,7 @@ public class HouseGraph{
     private String root;
 
 
+    /** Creates a graph with the given root node. */
     public HouseGraph(String root){
         this.root = root;
         this.adjacencyList = new HashMap<>();
@@ -15,9 +17,11 @@ public class HouseGraph{
     }
 
     //getters:
+    /** Returns the root node. */
     public String getRoot(){
         return root;
     }
+    /** Returns the children of the given node. */
     public HashSet<String> getChildren(String node){
         if(adjacencyList.containsKey(node)){
             return adjacencyList.get(node);
@@ -28,10 +32,11 @@ public class HouseGraph{
     }
 
 
-    //Keys for each node, so a "Drawer" in two different rooms doesn't collide
+    /**Keys for each node, so a "Drawer" in two different rooms doesn't collide*/
     public static String roomKey(Room r){
         return "Room:" + r.getName();
     }
+    /** keys for each node to prevent collisions */
     public static String containerKey(Container c){
         String roomName;
         if(c.getRoom() == null){
@@ -42,12 +47,13 @@ public class HouseGraph{
         }
         return "Container:" + roomName + "/" + c.getName();
     }
+    /** keys for each node to prevent collisions */
     public static String itemKey(Item i){
         return "Item:" + i.getName();
     }
 
 
-    //behaviors:
+    /** connects vertices */
     public void addEdge(String parent, String child){
         //make the parent and child nodes if they aren't in the graph yet
         if(!adjacencyList.containsKey(parent)){
@@ -59,6 +65,7 @@ public class HouseGraph{
         //a set, so adding the same child twice doesn't make a duplicate edge
         adjacencyList.get(parent).add(child);
     }
+    /** removes edges */
     public void removeEdge(String parent, String child){
         if(!adjacencyList.containsKey(parent)){
             return;
@@ -66,7 +73,7 @@ public class HouseGraph{
         adjacencyList.get(parent).remove(child);
     }
 
-    //removes a node and everything below it (used when a room or container is deleted)
+    /**removes a node and everything below it (used when a room or container is deleted)*/
     public void removeSubtree(String parent, String node){
         removeEdge(parent, node);
 
@@ -82,7 +89,7 @@ public class HouseGraph{
         }
     }
 
-    //checks if any node still has this node as a child
+    /**checks if any node still has this node as a child*/
     private boolean isReferenced(String node){
         for(HashSet<String> children : adjacencyList.values()){
             if(children.contains(node)){
@@ -95,14 +102,14 @@ public class HouseGraph{
 
     //printing:
 
-    //prints the raw adjacency list
+    /**prints the raw adjacency list*/
     public void printAdjacencyList(){
         for(String node : adjacencyList.keySet()){
             System.out.println(node + " -> " + adjacencyList.get(node));
         }
     }
 
-    //prints an indented tree starting at the household
+    /**prints an indented tree starting at the household*/
     public void printTree(){
         printTree(root, 0);
     }

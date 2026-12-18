@@ -1,8 +1,10 @@
 package GUI;
 import java.util.*;
+/**  Trie that can be used to search for stored words with a shared prefix. */
 public class AutoComplete {
     private TrieNode root = new TrieNode(null);
     
+    /** Creates a trie with the given entries. */
     public AutoComplete(HashSet<String> entries){
         for(String entry : entries){
             char[] chars = entry.toCharArray();
@@ -15,6 +17,7 @@ public class AutoComplete {
         }
     }
 
+    /** adds a new word to the trie */
     public void addEntry(String entry){
         if (entry == null) return;
         TrieNode current = root;
@@ -26,11 +29,13 @@ public class AutoComplete {
             current.setEnd(true);
     }
 
+    /** removes a word from the trie */
     public void removeEntry(String entry){
         if (entry == null) return;
         removeEntry(root, entry, 0);
     }
 
+    /** helper method for public void removeEntry(String entry) that uses recursion */
     private boolean removeEntry(TrieNode node, String entry, int index) {
         if (index == entry.length()) {
             if (!node.isEnd()) {
@@ -52,6 +57,7 @@ public class AutoComplete {
         return removed;
     }
 
+    /** returns all words in the trie with String prefix as their prefix */
     public HashSet<String> buildWords(String prefix){
         HashSet<String> words = new HashSet<>();
         if (prefix == null) return words;
@@ -64,6 +70,7 @@ public class AutoComplete {
         return words;
     }
 
+    /** helper method for public HashSet<String> buildWords(String prefix) using recursion */
     private void buildWords(String prefix, HashSet<String> curr, TrieNode node){
         if(node.isEnd()) {
             curr.add(prefix);
@@ -74,43 +81,54 @@ public class AutoComplete {
     }
 }
 
+/** class for nodes of AutoComplete. Stores a character that it represents, whether or not its the end of a word in the trie, and its children. */
 class TrieNode{
     private Character prefix;
     private HashMap<Character, TrieNode> children = new HashMap<>();
     private boolean isEnd;
 
+    /** constructs a new node with a prefix */
     public TrieNode(Character prefix){
         this.prefix = toLowerCase(prefix);
         isEnd = false;
     }
 
+    /** constructs a new node witha prefix and an endflag */
     public TrieNode(Character prefix, boolean isEnd){
         this.prefix = toLowerCase(prefix);
         this.isEnd = isEnd;
     }
+
+    /** getter for char that the node wraps around */
     public Character getPrefix(){
         return prefix;
     }
+    /** setter for prefix */
     public void setPrefix(char prefix){
         this.prefix = toLowerCase(prefix);
     }
 
+    /** getter for children */
     public HashMap<Character, TrieNode> getChildren(){
         return children;
     }
 
+    /** adds a child TrieNode */
     public void addChild(TrieNode child){
         children.put(child.getPrefix(), child);
     }
 
+    /** setter for end flag */
     public void setEnd(Boolean isEnd){
         this.isEnd = isEnd;
     }
 
+    /** getter for end flag */
     public boolean isEnd() {
         return isEnd;
     }
 
+    /** helper for staying case-insensitive, that can take null as an input */
     private static Character toLowerCase(Character c){
         if(c == null) return c;
         else return Character.toLowerCase(c);

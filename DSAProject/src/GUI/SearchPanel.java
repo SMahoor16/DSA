@@ -14,6 +14,7 @@ public class SearchPanel extends JPanel {
     private JButton back = new JButton("back");
     private boolean refreshingSuggestions;
 
+    /** Instantiates a search panel given a mainframe and entity type (item, container, room) */
     public SearchPanel(MainFrame navigator, String type){
         this.navigator = navigator;
         this.house = navigator.getHousehold();
@@ -48,10 +49,19 @@ public class SearchPanel extends JPanel {
 
     }
 
+    /** Returns output of location of object on confirming lookup */
     private void confirm() {
+        String input = (String)searchBox.getEditor().getItem();
         System.out.println("found it");
+        switch(type){
+            case "item":
+                System.out.println("in container " + Household.itemMap.get(input).item.getContainer().getName());
+            case "container":
+                System.out.println("in room " + navigator.getHousehold().containerMap.get(input).getRoom().getName());
+        }
     }
 
+    /**helper for UI */
     private GridBagConstraints constraints(int column, int row) {
         GridBagConstraints c = new GridBagConstraints();
         c.gridx = column;

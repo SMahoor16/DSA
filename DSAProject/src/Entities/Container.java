@@ -1,7 +1,7 @@
 package Entities;
 import java.util.*;
+/** class for containers */
 public class Container{
-
     public HashMap<String, Pair> itemMap = new HashMap<>();
     private String name;
     private int capacity;
@@ -11,6 +11,7 @@ public class Container{
 
    //Since Container is essentially just a hashmap,
 
+   /** Creates a container with a name, capacity, and room. */
    Container(String name, int capacity, Room room){
         this.itemMap = new HashMap<>();
         this.capacity = capacity;
@@ -18,25 +19,29 @@ public class Container{
         this.numberItems = 0;
         this.room = room;
    }
+   /** Creates a container with an item map and capacity. */
    public Container(HashMap<String, Pair> itemMap, int capacity){
         this.itemMap = itemMap;
         this.capacity = capacity;
    }
 
    //setters:
+   /** Sets the name of this container. */
    public void setName(String name){
      this.name = name;
    }
+   /** Sets the room this container is in. */
    public void setRoom(Room room){
      this.room = room;
    }
+   /** changes capacity */
    public void setCapacity(int capacity){
      //UX change
      System.out.println("Are you sure you want to change container capacity");
      this.capacity = capacity;
    }
 
-   //behaviors:
+   /** adds item to this container */
    public void addItem(Item i, int added){
         if(added+numberItems>capacity){
           //change to UX message
@@ -58,6 +63,7 @@ public class Container{
           room.itemAdded(i, added);
         }
    }
+   /** removes item from this container, if it exists */
    public void deleteItem(Item i){
           if(!itemMap.containsKey(i.getName()))
             return;
@@ -75,12 +81,15 @@ public class Container{
           if(room!=null)
             room.itemRemoved(i, removed);
    }
+   /** Returns the amount of the given item in this container. */
    public int getItemAmount(Item i){
         return itemMap.get(i.getName()).amount;
    }
+   /** Returns the item with the given name. */
    public Item getItem(String name){
         return itemMap.get(name).item;
    }
+   /** Returns the room this container is in. */
    public Room getRoom(){
      return this.room;
    }
@@ -93,12 +102,15 @@ public class Container{
        return room.getHousehold();
      }
    }
+   /** Returns this container's name. */
    public String getName(){
      return this.name;
    }
+   /** Returns this container's capacity. */
    public int getCapacity(){
      return this.capacity;
    }
+   /** Returns the number of items in this container. */
    public int getNumberItems(){
      return this.numberItems;
    }
@@ -106,7 +118,7 @@ public class Container{
 
   //Universalvhelpers for keeping every itemMap in sync:
 
-  //adds to an existing Pair, or makes a new one if the item isn't in the map yet
+  /**adds to an existing Pair, or makes a new one if the item isn't in the map yet*/
   public static void addToMap(HashMap<String, Pair> map, Item i, int added){
     if(map.containsKey(i.getName())){
       map.get(i.getName()).amount+=added;
@@ -115,7 +127,7 @@ public class Container{
       map.put(i.getName(), new Pair(i, added));
     }
   }
-  //subtracts from a Pair, and removes it once the amount hits 0
+  /**subtracts from a Pair, and removes it once the amount hits 0*/
   public static void removeFromMap(HashMap<String, Pair> map, Item i, int removed){
     if(!map.containsKey(i.getName())){
       return;

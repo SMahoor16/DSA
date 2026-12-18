@@ -2,8 +2,9 @@ package GUI;
 import java.awt.*;
 import java.util.ArrayList;
 import javax.swing.*;
+/** template for menus (main menu, menu for selecting type). */
 public class MenuPanel extends JPanel {
-    private int nextRow;
+    /** constructor, allows you to customize the menu with as  many buttons as you want */
     public MenuPanel(String title, ArrayList<MenuOption> options){
         setLayout(new GridBagLayout());
         JLabel heading = new JLabel(title);
@@ -22,6 +23,7 @@ public class MenuPanel extends JPanel {
         }
     }
 
+    /** helper wit UI */
     private GridBagConstraints constraints(int column, int row) {
         GridBagConstraints c = new GridBagConstraints();
         c.gridx = column;
@@ -31,5 +33,5 @@ public class MenuPanel extends JPanel {
     }
 }
 
-
+/** data structure to store button purpose */
 record MenuOption(String name, Runnable action){}

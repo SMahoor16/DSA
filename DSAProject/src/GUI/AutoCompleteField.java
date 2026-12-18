@@ -2,10 +2,12 @@ package GUI;
 
 import javax.swing.*;
 import javax.swing.event.*;
+/** custom textfield/dropdown that shows autocomplete options */
 public class AutoCompleteField extends JComboBox<String>{
     JTextField field;
     AutoComplete trie;
     private boolean updatingDropdown;
+    /** Creates an autocomplete field using the given trie. */
     public AutoCompleteField(AutoComplete trie){
         setEditable(true);
         this.trie = trie;
@@ -17,6 +19,7 @@ public class AutoCompleteField extends JComboBox<String>{
         });
     }
 
+    /** keeps the dropdown updating as you enter keys */
     private void updateDropdown(){
         SwingUtilities.invokeLater(()->{
             String prefix = field.getText();

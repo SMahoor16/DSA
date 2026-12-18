@@ -1,9 +1,8 @@
 package GUI;
 
+import Entities.*;
 import java.awt.*;
-import java.util.NoSuchElementException;
 import javax.swing.*;
-
 /** Form for creating an item with all of its values. */
 public class AddItemPanel extends AddPanel {
     private final JTextField priceField = new JTextField(18);
@@ -20,15 +19,18 @@ public class AddItemPanel extends AddPanel {
     private final CardLayout valueErrors = new CardLayout();
     private JPanel valueMessages = new JPanel(valueErrors);
 
-    private final JTextField containerField = new JTextField();
+    private AutoCompleteField containerField;
     private final CardLayout containerErrors = new CardLayout();
     private final JPanel containerMessages = new JPanel(containerErrors);
 
+    /** Creates a panel for adding an item. */
     public AddItemPanel(MainFrame navigator) {
         super("Add an item:", navigator);
+        containerField = new AutoCompleteField(navigator.getHousehold().containerTrie);
         priceMessages.add(new JLabel("Must be nonnegative num."), "invalid");
         quantityMessages.add(new JLabel("Must be positive int."), "invalid");
         containerMessages.add(new JLabel("Container doesn't exist"), "nonexist");
+        containerMessages.add(new JLabel("Container overflow: this container is full"), "overflow");
         priceMessages.setVisible(false);
         quantityMessages.setVisible(false);
         containerMessages.setVisible(false);
@@ -40,6 +42,7 @@ public class AddItemPanel extends AddPanel {
     }
 
     @Override
+    /**override of AddPanel method void add() */
     protected void add() {
         priceMessages.setVisible(false);
         nameMessages.setVisible(false);
@@ -50,10 +53,16 @@ public class AddItemPanel extends AddPanel {
         String name = nameField.getText().trim();
         Double price = parseNonnegativeDouble(priceField.getText().trim());
         Integer quantity =  parsePositiveInt(quantityField.getText().trim());
-        String containerName = containerField.getText().trim();
+        String containerName = ((String)containerField.getEditor().getItem()).trim();
         if(name.isEmpty()){
             nameMessages.setVisible(true);
             nameErrors.show(nameMessages, "empty");
+            hasError = true;
+        }
+        Pair i = Household.itemMap.get(name);
+        if(i == null){
+            nameMessages.setVisible(true);
+            nameErrors.show(nameMessages, "dupe");
             hasError = true;
         }
         int value = valueField.getSelectedIndex() + 1;
@@ -68,23 +77,22 @@ public class AddItemPanel extends AddPanel {
             quantityErrors.show(quantityMessages, "invalid");
             hasError = true;
         }
-        if(hasError){
-            errorLabel.setVisible(true);
-            return;
-        }
-
-         try{
-            house.addItem(name, price, quantity, value, containerName);
-        }
-        catch(NoSuchElementException e){
+        Entities.Container c = house.getContainer(containerName);
+        if(c == null){
             hasError = true;
             containerErrors.show(containerMessages, "nonexist");
+            containerMessages.setVisible(true);
+        }
+        else if(c.getCapacity() <= c.getNumberItems()){
+            hasError = true;
+            containerErrors.show(containerMessages, "overflow");
             containerMessages.setVisible(true);
         }
         if(hasError){
             errorLabel.setVisible(true);
             return;
         }
+        house.addItem(name, price, quantity, value, containerName);
         errorLabel.setVisible(false);
         System.out.println("Item added: " + name);
     } 

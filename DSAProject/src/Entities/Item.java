@@ -1,4 +1,5 @@
 package Entities;
+/** class for items */
 public class Item{
     private String name;
     private double price;
@@ -6,6 +7,7 @@ public class Item{
     private int quantity;
     private Container container;
 
+    /** Creates an item with a name, price, and quantity. */
     public Item(String name, double price, int quantity){
         this.name = name;
         this.price = price;
@@ -19,6 +21,7 @@ public class Item{
         3: mid-high value
         4: High Value
      */
+    /** Creates an item with its value and container. */
     Item(String name, double price, int quantity, int value, Container container){
         this.name = name;
         this.price = price;
@@ -35,18 +38,27 @@ public class Item{
     }
 
     //getters:
+    /** Returns this item's name. */
     public String getName(){
         return name;
     }
+    /** Returns this item's quantity. */
     public int getQuantity(){
         return quantity;
     }
+    /** Returns this item's value description. */
     public String getValue(){
         return value;
     }
+    /** Returns this item's price. */
     public double getPrice(){
         return price;
     }
+    /** Returns the container this item is in. */
+    public Container getContainer(){
+        return container;
+    }
+    /** Returns this item's value as a number from 1 to 4. */
     public int getIntValue(){
 
         if(value.equals("Low Value"))
@@ -61,6 +73,7 @@ public class Item{
     }
 
     //Setters:
+    /** Sets this item's value description. */
     public void setValue(String value){
         if(!(value.equals("Low Value")||value.equals("Low-Mid Value")||value.equals("Mid-High Value")||value.equals("High Value"))){
             //change this to GUI message
@@ -71,15 +84,19 @@ public class Item{
             this.value = value;
         }
     }
+    /** Sets this item's quantity. */
     public void setQuantity(int quantity){
         this.quantity = quantity;
     }
+   /** Sets this item's price. */
    public void setPrice(int price){
         this.price = price;
    }
+   /** Sets this item's name. */
    public void setName(String name){
         this.name = name;
    }
+   /** Sets this item's value using a number from 1 to 4. */
    public void setValue(int value){
        if(value==1)
            this.value = "Low Value";

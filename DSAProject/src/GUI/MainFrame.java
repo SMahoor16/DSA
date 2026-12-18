@@ -4,17 +4,19 @@ import java.awt.*;
 import java.util.*;
 import java.util.List;
 import javax.swing.*;
+/** UI frame that everything is held in, as well as controller for UI and displays */
 public class MainFrame extends JFrame {
     private final CardLayout cards = new CardLayout();
     private final JPanel screens = new JPanel(cards);
     private Household house;
     private String action = "";
     private String type = "";
+    /** constructs mainframe given house */
     public MainFrame(Household house){
         super("Main");
         this.house = house;
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(400,240);
+        setSize(960,540);
         setLocationRelativeTo(null);
         add(screens);
         MenuPanel mainMenu = new MenuPanel("HomeIndexer", new ArrayList<>(java.util.List.of(
@@ -44,7 +46,7 @@ public class MainFrame extends JFrame {
         )));
         screens.add(mainMenu, "main");
         screens.add(new AddItemPanel(this), "additem");
-        screens.add(new AddContainerPanel(this), "addcontainer");
+        screens.add(new AddContainerPanel(this, ""), "addcontainer");
         screens.add(new AddRoomPanel(this), "addroom");
         screens.add(new SearchPanel(this, "item"), "finditem");
         screens.add(new SearchPanel(this, "container"), "findcontainer");
@@ -53,16 +55,22 @@ public class MainFrame extends JFrame {
         cards.show(screens, "main");
     }
 
+    /** Returns the household shown in this frame. */
     public Household getHousehold(){ return house; }
+    /** Returns the current action. */
     public String getAction() { return action; }
+    /** Returns the current type. */
     public String getType_() { return type; }
+    /** Sets the current action. */
     public void setAction(String action){ 
         this.action = action; 
     }
+    /** Sets the current type. */
     public void setType(String type) { 
         this.type = type; 
     }
 
+    /** changes panel shown. */
     public void showScreen(String screen){
         cards.show(screens, screen);
     }

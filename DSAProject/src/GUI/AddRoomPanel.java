@@ -2,10 +2,12 @@ package GUI;
 
 import java.awt.*;
 import javax.swing.*;
+/** screen for adding a room */
 public class AddRoomPanel extends AddPanel{
     private JTextField capacityField = new JTextField();
     private CardLayout capacityErrors = new CardLayout();
     private JPanel capacityMessages = new JPanel(capacityErrors);
+    /** Creates a panel for adding a room. */
     public AddRoomPanel(MainFrame navigator){
         super("Add a Room:", navigator);
         capacityMessages.add(new JLabel("Must be a positive int."), "invalid");
@@ -15,6 +17,7 @@ public class AddRoomPanel extends AddPanel{
     }
 
     @Override
+    /** override for add function of AddPanel */
     protected void add(){
         nameMessages.setVisible(false);
         capacityMessages.setVisible(false);
@@ -36,6 +39,6 @@ public class AddRoomPanel extends AddPanel{
             return;
         }
         house.addRoom(name, capacity);
-        System.out.println("Item added: " + name);
+        System.out.println("Room added: " + name);
     }
 }

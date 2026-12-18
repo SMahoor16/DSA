@@ -1,5 +1,6 @@
 package Entities;
 import java.util.*;
+/** Class for Rooms */
 public class Room{
 
     //For Room:
@@ -13,7 +14,7 @@ public class Room{
     private Household household;
 
    
-
+  /**constructor taking name and capacity  */
    Room(String name, int capacity){
         this.name = name;
         this.itemMap = new HashMap<>();
@@ -22,15 +23,18 @@ public class Room{
         this.numberItems = 0;
         this.numberContainers = 0;
    }
+   /**constructor taking a map of child containers and capacity */
    public Room(HashMap<String, Container> containerMap, int capacity){
         this.containerMap = containerMap;
         this.capacity = capacity;
    }
 
    //setters:
+   /** Sets this room's name. */
    public void setName(String name){
      this.name = name;
    } 
+   /** Sets the household this room belongs to. */
    public void setHousehold(Household h){
     this.household= h;
    }
@@ -41,6 +45,7 @@ public class Room{
    }
 
    //behaviors specific to room:
+   /**adds a container to this */
    public void addContainer(Container c){
         if(1+numberContainers>capacity){
           //change to UX message
@@ -68,6 +73,7 @@ public class Room{
           itemAdded(p.item, p.amount);
         }
    }
+   /**removes a container from this */
    public void deleteContainer(Container c){
           if(!containerMap.containsKey(c.getName())){
             return;
@@ -89,28 +95,35 @@ public class Room{
             itemRemoved(p.item, p.amount);
           }
    }
+   /** Returns the household this room belongs to. */
    public Household getHousehold(){
      return this.household;
    }
+   /** Returns the container with the given name. */
    public Container getContainer(String name){
         return containerMap.get(name);
    }
+   /** Returns this room's name. */
    public String getName(){
      return this.name;
     }
+   /** Returns this room's capacity. */
    public int getCapacity(){
      return this.capacity;
    }
+   /** Returns the number of items in this room. */
    public int getNumberItems(){
      return this.numberItems;
    }
 
 
    //from container, using helper methods:
+   /** adds an item to a container */
     public void addItem(Item i, int added){
         itemAdded(i, added);
    }
    //a little different than in contianer
+   /** deletes and item from containers */
    public void deleteItem(Item i){
           for(Container c : containerMap.values()){
             c.deleteItem(i);
@@ -121,16 +134,22 @@ public class Room{
             itemRemoved(i, itemMap.get(i.getName()).amount);
           }
    }
+   /** Returns the amount of the given item in this room. */
    public int getItemAmount(Item i){
         return itemMap.get(i.getName()).amount;
    }
+   /** Returns the item with the given name. */
    public Item getItem(String name){
         return itemMap.get(name).item;
    }
 
+   /** Returns the number of containers in this room. */
+   public int getNumberContainers(){
+      return numberContainers;
+   }
 
 
-   //called by a container in this room when its items change
+   /* adds an item to a container in this room */
    public void itemAdded(Item i, int added){
         Container.addToMap(itemMap, i, added);
         numberItems+=added;
@@ -138,6 +157,7 @@ public class Room{
           household.itemAdded(i, added);
         }
    }
+   /** removes an item from a container from this room */
    public void itemRemoved(Item i, int removed){
         Container.removeFromMap(itemMap, i, removed);
         numberItems-=removed;

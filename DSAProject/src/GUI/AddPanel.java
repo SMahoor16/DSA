@@ -4,6 +4,7 @@ import Entities.Household;
 import java.awt.*;
 import javax.swing.*;
 
+/**Abstract class for adding screen */
 public abstract class AddPanel extends JPanel {
     protected final JButton confirm = new JButton("Add");
     protected final JButton back = new JButton("Back");
@@ -14,10 +15,12 @@ public abstract class AddPanel extends JPanel {
     protected final JLabel errorLabel = new JLabel("Invalid input. Check fields and try again.");
     private int nextRow;
     protected Household house;
+    protected JLabel heading;
+    /**constructs an AddPanel taking a title and a MainFrame navigator */
     protected AddPanel(String title, MainFrame navigator) {
         this.house = navigator.getHousehold();
         setLayout(new GridBagLayout());
-        JLabel heading = new JLabel(title);
+        heading = new JLabel(title);
         heading.setFont(heading.getFont().deriveFont(18f));
         GridBagConstraints headingConstraints = constraints(0, nextRow++);
         headingConstraints.gridwidth = 2;
@@ -32,6 +35,7 @@ public abstract class AddPanel extends JPanel {
         back.addActionListener(event -> navigator.showScreen("main"));
     }
 
+    /** called by subclasses to make a new textField (or dropdown or otherwise) */
     protected final void addField(String labelText, Component field, Component errorMessage) {
         int row = nextRow++;
         JLabel label = new JLabel(labelText);
@@ -50,6 +54,8 @@ public abstract class AddPanel extends JPanel {
         add(errorMessage, errorMessageConstraints);
     }
 
+
+    /** creates back and confirm buttons, as well as error message */
     protected final void end() {
         GridBagConstraints errorConstraints = constraints(0, nextRow++);
         errorConstraints.gridwidth = 2;
@@ -65,7 +71,7 @@ public abstract class AddPanel extends JPanel {
         add(back, backConstraints);
     }
 
-
+    /**helper */
     private GridBagConstraints constraints(int column, int row) {
         GridBagConstraints c = new GridBagConstraints();
         c.gridx = column;
@@ -74,8 +80,10 @@ public abstract class AddPanel extends JPanel {
         return c;
     }
 
+    /** abstract method thats called by confirm button */
     protected abstract void add();
 
+    /**helper for fields */
     public static Integer parsePositiveInt(String value){
         try{
             int val = Integer.parseInt(value);
@@ -86,6 +94,7 @@ public abstract class AddPanel extends JPanel {
             return null;
         }
     }
+    /**helper for fields */
     public static Double parseNonnegativeDouble(String value){
         try{
             double val = Double.parseDouble(value);
